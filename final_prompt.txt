@@ -1,0 +1,61 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: cookiecutter/cookiecutter
+- Local repo: /tmp/bugbash_feature-cookiecutter-authoritative_abbreviation_ove-data_handling-d34f38d0_claude-opus-4.6_5pu74kts/repo  (read & edit files here)
+- Docker container: bugbash-ddd618a1  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Custom abbreviations in .cookiecutterrc wipe out the built-in shortcuts
+
+Hi! I just upgraded cookiecutter to the latest version and my workflow that relies on the `gh:` shorthand for GitHub repos completely broke.
+
+I have a `~/.cookiecutterrc` file where I added a couple of custom abbreviations for our internal GitLab server and a pytest plugin repo. Something like:
+
+```yaml
+abbreviations:
+    internal-gl: https://gitlab.internal.company.com/{0}.git
+    pytest-plugin: https://github.com/pytest-dev/pytest-plugin.git
+```
+
+Before the upgrade, I could still use `gh:myorg/mytemplate` just fine — it would resolve to the GitHub URL as expected. My custom shortcuts worked alongside the built-in ones.
+
+Now, after upgrading, running `cookiecutter gh:myorg/mytemplate` fails because it can't resolve the `gh:` prefix anymore. It seems like only my custom abbreviations are recognized and the default ones (like `gh:` for GitHub, `bb:` for Bitbucket, etc.) have disappeared.
+
+If I remove the `abbreviations` section from my config file entirely, the built-in shortcuts work again. But as soon as I add ANY custom abbreviation, all the defaults vanish.
+
+This is really annoying because I was relying on both my custom shortcuts AND the built-in ones. I'd have to duplicate all the built-in abbreviations in my config file just to keep them working, which defeats the purpose.
+
+Maybe something changed in how the config file gets loaded or merged? I'm on Python 3.10, Linux (Ubuntu 22.04). Not sure if this is platform-specific.
+
+Expected behavior: Adding custom abbreviations should extend the built-in list, not replace it.
+Actual behavior: Any custom abbreviations in the config file completely replace the built-in ones.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-ddd618a1 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-cookiecutter-authoritative_abbreviation_ove-data_handling-d34f38d0_claude-opus-4.6_5pu74kts/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-ddd618a1 bash -c "cd /repo && python3 -m pytest tests/test_get_config.py::test_get_config tests/test_get_config.py::test_merge_configs tests/test_get_user_config.py::test_default_config_from_env_variable tests/test_get_user_config.py::test_get_user_config_valid tests/test_get_user_config.py::test_specify_config_path -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-cookiecutter-authoritative_abbreviation_ove-data_handling-d34f38d0_claude-opus-4.6_5pu74kts/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-cookiecutter-authoritative_abbreviation_ove-data_handling-d34f38d0_claude-opus-4.6_5pu74kts/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-ddd618a1 bash -c "cd /repo && python3 -m pytest tests/test_get_config.py::test_get_config tests/test_get_config.py::test_merge_configs tests/test_get_user_config.py::test_default_config_from_env_variable tests/test_get_user_config.py::test_get_user_config_valid tests/test_get_user_config.py::test_specify_config_path -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-cookiecutter-authoritative_abbreviation_ove-data_handling-d34f38d0_claude-opus-4.6_5pu74kts/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
