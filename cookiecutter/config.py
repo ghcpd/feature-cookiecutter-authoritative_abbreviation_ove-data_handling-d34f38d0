@@ -45,9 +45,8 @@ def _expand_path(path: str) -> str:
 
 
 # Keys whose dict values should be recursively merged with defaults.
-# Other dict values at the top level will be replaced entirely, giving
-# users full control (e.g., to override all abbreviations at once).
-_DEEP_MERGE_KEYS = frozenset({'default_context'})
+# Other dict values at the top level will be replaced entirely.
+_DEEP_MERGE_KEYS = frozenset({'default_context', 'abbreviations'})
 
 
 def merge_configs(
@@ -60,11 +59,11 @@ def merge_configs(
 
     Dict values that are dictionaries themselves will be updated, whilst
     preserving existing keys — but only for keys listed in ``_DEEP_MERGE_KEYS``
-    at the top level.  Other top-level dict values (like ``abbreviations``)
-    are replaced entirely so that the user config is authoritative.
+    at the top level (e.g. ``abbreviations``, ``default_context``).  Other
+    top-level dict values are replaced entirely.
 
-    Inside a recursively-merged subtree (e.g. within ``default_context``),
-    all nested dicts are always merged recursively.
+    Inside a recursively-merged subtree, all nested dicts are always merged
+    recursively.
     """
     new_config = copy.deepcopy(default)
 
